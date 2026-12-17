@@ -354,3 +354,10 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .hm-satir>*,.hm-ayar>*,.tf-izgara>*{min-width:0}
 .hm input,.hm select,.teklif-form input,.teklif-form select,.teklif-form textarea{width:100%}
 .kahraman-tel .kt-ik{display:grid;letter-spacing:0}
+/* %99 UV engelleme: dikkat çeken yanıp sönme */
+.ozellik-serit li.parla{position:relative;background:linear-gradient(135deg,rgba(245,179,1,.16),rgba(245,179,1,.04))}
+.ozellik-serit li.parla .oz-ik{background:var(--altin);color:var(--gece);animation:uv-nabiz 1.6s ease-in-out infinite}
+.ozellik-serit li.parla strong{color:#ffd34d;animation:uv-yanip 1.6s ease-in-out infinite}
+@keyframes uv-nabiz{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.7);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(245,179,1,0);transform:scale(1.08)}}
+@keyframes uv-yanip{0%,100%{opacity:1;text-shadow:0 0 12px rgba(255,211,77,.75)}50%{opacity:.45;text-shadow:none}}
+@media (prefers-reduced-motion:reduce){.ozellik-serit li.parla .oz-ik,.ozellik-serit li.parla strong{animation:none}}
