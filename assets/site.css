@@ -363,3 +363,5 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 @media (prefers-reduced-motion:reduce){.ozellik-serit li.parla .oz-ik,.ozellik-serit li.parla strong{animation:none}}
 .alt-sosyal{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .alt-sosyal a{border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:13.5px}
+
+.iletisim-sosyal{margin:22px 0 0;font-size:17px}.iletisim-sosyal a{font-weight:600}
