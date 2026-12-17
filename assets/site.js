@@ -7,6 +7,8 @@
   var ac = d.querySelector(".menu-ac"), menu = d.querySelector(".menu");
   if (ac && menu) {
     ac.addEventListener("click", function () {
+      var bas = d.querySelector(".bas");
+      if (bas) menu.style.top = Math.round(bas.getBoundingClientRect().bottom) + "px";
       var a = menu.classList.toggle("acik");
       ac.setAttribute("aria-expanded", a ? "true" : "false");
       d.body.style.overflow = a ? "hidden" : "";
@@ -84,6 +86,23 @@
     kutu.addEventListener("input", hesapla);
     kutu.addEventListener("change", hesapla);
     hesapla();
+  });
+
+  /* ---- hızlı teklif formu → WhatsApp mesajı (veri sitede saklanmaz) ---- */
+  d.querySelectorAll("[data-teklif-form]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var g = function (n) { var x = f.elements[n]; return x ? String(x.value || "").trim() : ""; };
+      var satir = ["Merhaba, cam filmi için teklif almak istiyorum."];
+      if (g("ad")) satir.push("Ad: " + g("ad"));
+      if (g("ilce")) satir.push("İlçe: " + g("ilce"));
+      if (g("film")) satir.push("Film türü: " + g("film"));
+      if (g("not")) satir.push("Not: " + g("not"));
+      var no = (d.querySelector('a[href*="wa.me/"]') || { href: "" }).href.match(/wa\.me\/(\d+)/);
+      var url = "https://wa.me/" + (no ? no[1] : "") + "?text=" + encodeURIComponent(satir.join("\n"));
+      olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); donusum(P.wa);
+      window.open(url, "_blank", "noopener");
+    });
   });
 
   /* ---- galeri ışık kutusu ---- */
