@@ -100,7 +100,7 @@
       if (g("not")) satir.push("Not: " + g("not"));
       var no = (d.querySelector('a[href*="wa.me/"]') || { href: "" }).href.match(/wa\.me\/(\d+)/);
       var url = "https://wa.me/" + (no ? no[1] : "") + "?text=" + encodeURIComponent(satir.join("\n"));
-      olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); waDonusum();
+      olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); gtmOlay("pcf_whatsapp");
       window.open(url, "_blank", "noopener");
     });
   });
@@ -119,13 +119,18 @@
 
   /* ---- ölçüm: telefon ve WhatsApp tıklamaları (yalnız gerçek, görünür bağlantılar) ---- */
   function olay(ad, p) { if (typeof window.gtag === "function") window.gtag("event", ad, p || {}); }
-  /* Ads dönüşümleri Tag Manager'da (GTM-KP4KT3GM): telefon = tel: bağlantı tıklaması, WhatsApp = pcf_whatsapp olayı */
-  function waDonusum() { (window.dataLayer = window.dataLayer || []).push({ event: "pcf_whatsapp" }); }
+  /* Ads dönüşümleri Tag Manager'da (GTM-KP4KT3GM): pcf_telefon ve pcf_whatsapp olayları.
+     Reklamdan gelende AntiClick yüklüyse olay yalnız temiz ziyaretçide gönderilir. */
+  function gtmOlay(ad) {
+    var gonder = function () { (window.dataLayer = window.dataLayer || []).push({ event: ad }); };
+    var ac = window.AntiClick;
+    if (ac && typeof ac.onClean === "function") ac.onClean(gonder); else gonder();
+  }
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     var h = a.getAttribute("href");
-    if (/^tel:/i.test(h)) { olay("telefon_tiklama", { link_url: h }); }
-    else if (/wa\.me|whatsapp/i.test(h)) { olay("whatsapp_tiklama", { link_url: "wa.me" }); waDonusum(); }
+    if (/^tel:/i.test(h)) { olay("telefon_tiklama", { link_url: h }); gtmOlay("pcf_telefon"); }
+    else if (/wa\.me|whatsapp/i.test(h)) { olay("whatsapp_tiklama", { link_url: "wa.me" }); gtmOlay("pcf_whatsapp"); }
   }, true);
 })();
