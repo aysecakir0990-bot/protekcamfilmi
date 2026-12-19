@@ -95,11 +95,17 @@
       var g = function (n) { var x = f.elements[n]; return x ? String(x.value || "").trim() : ""; };
       var satir = ["Merhaba, cam filmi için teklif almak istiyorum."];
       if (g("ad")) satir.push("Ad: " + g("ad"));
+      if (g("tel")) satir.push("Telefon: " + g("tel"));
       if (g("ilce")) satir.push("İlçe: " + g("ilce"));
       if (g("film")) satir.push("Film türü: " + g("film"));
       if (g("not")) satir.push("Not: " + g("not"));
       var no = (d.querySelector('a[href*="wa.me/"]') || { href: "" }).href.match(/wa\.me\/(\d+)/);
       var url = "https://wa.me/" + (no ? no[1] : "") + "?text=" + encodeURIComponent(satir.join("\n"));
+      // Telefon yalnız onay kutusu işaretliyse ölçüme verilir; Google etiketi göndermeden önce özetler (SHA-256).
+      var rakam = g("tel").replace(/\D/g, "").replace(/^0+/, "").replace(/^90(?=\d{10}$)/, "");
+      var onay = f.elements.olcum_onay;
+      if (onay && onay.checked && /^[2-5]\d{9}$/.test(rakam) && typeof window.gtag === "function")
+        window.gtag("set", "user_data", { phone_number: "+90" + rakam });
       olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); gtmOlay("pcf_whatsapp");
       window.open(url, "_blank", "noopener");
     });

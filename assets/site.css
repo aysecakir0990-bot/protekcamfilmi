@@ -87,6 +87,8 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .teklif-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--lac)}
 .teklif-form input,.teklif-form select,.teklif-form textarea{font:inherit;font-size:15.5px;font-weight:500;padding:11px 12px;border:1.5px solid var(--cizgi);border-radius:10px;background:#f8fbff;color:var(--metin);min-width:0;resize:vertical}
 .teklif-form input:focus,.teklif-form select:focus,.teklif-form textarea:focus{outline:none;border-color:var(--mavi);background:#fff;box-shadow:0 0 0 3px rgba(11,99,229,.14)}
+.teklif-form .tf-onay{flex-direction:row;align-items:flex-start;gap:10px;font-size:12.5px;font-weight:500;line-height:1.45;color:var(--soluk);cursor:pointer}
+.teklif-form .tf-onay input{width:18px;height:18px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--mavi)}
 .tf-alt{margin:0;font-size:12.5px;color:var(--soluk);text-align:center}
 .tf-alt a{font-weight:700}
 /* özellik şeridi */
