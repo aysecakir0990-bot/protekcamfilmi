@@ -100,7 +100,7 @@
       if (g("not")) satir.push("Not: " + g("not"));
       var no = (d.querySelector('a[href*="wa.me/"]') || { href: "" }).href.match(/wa\.me\/(\d+)/);
       var url = "https://wa.me/" + (no ? no[1] : "") + "?text=" + encodeURIComponent(satir.join("\n"));
-      olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); donusum(P.wa);
+      olay("whatsapp_tiklama", { link_url: "wa.me", kaynak: "teklif_formu" }); donusum("wa");
       window.open(url, "_blank", "noopener");
     });
   });
@@ -120,15 +120,17 @@
   /* ---- ölçüm: telefon ve WhatsApp tıklamaları (yalnız gerçek, görünür bağlantılar) ---- */
   var P = window.PCF || {};
   function olay(ad, p) { if (typeof window.gtag === "function") window.gtag("event", ad, p || {}); }
-  function donusum(etiket) {
-    if (typeof window.gtag !== "function" || !P.ads || !etiket) return;
-    window.gtag("event", "conversion", { send_to: P.ads + "/" + etiket, value: 1.0, currency: "TRY", transport_type: "beacon" });
+  function donusum(tur) {
+    if (typeof window.gtag !== "function") return;
+    [P].concat(P.diger || []).forEach(function (h) {
+      if (h.ads && h[tur]) window.gtag("event", "conversion", { send_to: h.ads + "/" + h[tur], value: 1.0, currency: "TRY", transport_type: "beacon" });
+    });
   }
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     var h = a.getAttribute("href");
-    if (/^tel:/i.test(h)) { olay("telefon_tiklama", { link_url: h }); donusum(P.tel); }
-    else if (/wa\.me|whatsapp/i.test(h)) { olay("whatsapp_tiklama", { link_url: "wa.me" }); donusum(P.wa); }
+    if (/^tel:/i.test(h)) { olay("telefon_tiklama", { link_url: h }); donusum("tel"); }
+    else if (/wa\.me|whatsapp/i.test(h)) { olay("whatsapp_tiklama", { link_url: "wa.me" }); donusum("wa"); }
   }, true);
 })();
