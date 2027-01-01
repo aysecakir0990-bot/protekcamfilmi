@@ -22,3 +22,5 @@
 @media(max-width:700px){.bul{grid-template-columns:1fr}.uclu,.yazi .uclu{grid-template-columns:1fr}.odalar{grid-template-columns:1fr}.uclu li{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.uclu span{text-align:right}.kisa{padding:22px 18px}}
 @media(max-width:480px){.cubuklar,.gg{gap:12px}.cubuklar b{font-size:25px}.cubuklar span{font-size:14.5px}.tonlar{gap:6px;padding-inline:10px}.tonlar button{font-size:15px}.tonlar small{font-size:12.5px}.fark b{font-size:28px}.fark div{padding:14px}.yazi .oran th,.yazi .oran td{padding:9px 7px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.sahne i,.cubuklar u{transition:none}.ilerle{display:none}}
+
+.yazi .tablo caption{text-align:left;padding:10px 14px;font-weight:700}
