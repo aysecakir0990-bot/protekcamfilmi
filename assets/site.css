@@ -371,3 +371,5 @@ h1,h2,h3,h4{line-height:1.2;color:var(--logo);letter-spacing:-.015em;font-family
 /* anahtar kelimeler logo mavisi */
 .yazi p strong,.yazi li strong,.yazi td strong,.hizmet p strong,.kart p strong{color:var(--logo)}
 .yazi-son p strong,.hm-ust p strong,.kapanis p strong{color:#fff}
+/* GORUNMEYEN bolumler sonra hesaplanir */
+@media (max-width:900px){.ilgili,footer.alt{content-visibility:auto;contain-intrinsic-height:auto 1400px}}
