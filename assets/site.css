@@ -1,5 +1,5 @@
 /* Protek Cam Filmi — statik site teması */
-:root{
+:root{--logo:#005eac;
   --lac:#0a2a5c;--lac2:#0f3b7d;--gece:#071d42;--mavi:#0b63e5;--mavi2:#2f86ff;--camgobegi:#5cc8ff;
   --acik:#f2f7ff;--acik2:#e6efff;--cizgi:#dbe6f5;--metin:#14243b;--soluk:#556780;
   --wa:#16a34a;--wa2:#12843c;--altin:#f5b301;
@@ -13,7 +13,7 @@ body{margin:0;font-family:var(--yazi);font-size:17px;line-height:1.7;color:var(-
 img{max-width:100%;height:auto;display:block}
 a{color:var(--mavi);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--lac2)}
-h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:var(--baslik);font-weight:700}
+h1,h2,h3,h4{line-height:1.2;color:var(--logo);letter-spacing:-.015em;font-family:var(--baslik);font-weight:700}
 .kap{width:min(1200px,100% - 40px);margin-inline:auto}
 .atla{position:absolute;left:-999px;top:0;background:var(--lac);color:#fff;padding:8px 14px;z-index:99}
 .atla:focus{left:8px}
@@ -151,7 +151,7 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .sss-duzen{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
 .sss-duzen h2{font-size:clamp(26px,3vw,34px);margin-top:0}
 .sss-oge{border:1px solid var(--cizgi);border-radius:var(--r);background:#fff;margin-bottom:12px;box-shadow:var(--golge2)}
-.sss-oge summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--lac);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.sss-oge summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--logo);list-style:none;display:flex;justify-content:space-between;gap:12px}
 .sss-oge summary::after{content:"+";color:var(--mavi);font-size:22px;line-height:1}
 .sss-oge[open] summary::after{content:"–"}
 .sss-oge p{margin:0;padding:0 20px 18px;color:#33465c}
@@ -231,7 +231,7 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .tablo tr:last-child td{border-bottom:0}
 .tablo tr:nth-child(even) td{background:#fafcff}
 .toc{background:var(--acik);border:1px solid var(--cizgi);border-radius:var(--r);padding:14px 20px;margin:0 0 26px}
-.toc summary{font-weight:800;color:var(--lac);cursor:pointer}
+.toc summary{font-weight:800;color:var(--logo);cursor:pointer}
 .toc ol{margin:10px 0 2px;padding-left:20px;font-size:15px;columns:2;column-gap:28px}
 .toc li{break-inside:avoid;margin-bottom:4px}
 .toc a{text-decoration:none}
@@ -264,7 +264,7 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .bolgeler{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:30px}
 .bolge{display:flex;flex-direction:column;padding:16px 18px;border:1px solid var(--cizgi);border-radius:var(--r);text-decoration:none;background:#fff;transition:.15s}
 .bolge:hover{border-color:var(--mavi);box-shadow:var(--golge2)}
-.bolge strong{color:var(--lac)}
+.bolge strong{color:var(--logo)}
 .bolge span{font-size:13.5px;color:var(--mavi)}
 .ara-baslik{margin:34px 0 16px}
 .yazi.tam{max-width:860px}
@@ -367,3 +367,7 @@ h1,h2,h3,h4{line-height:1.2;color:var(--lac);letter-spacing:-.015em;font-family:
 .alt-sosyal a{border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:13.5px}
 
 .iletisim-sosyal{margin:22px 0 0;font-size:17px}.iletisim-sosyal a{font-weight:600}
+
+/* anahtar kelimeler logo mavisi */
+.yazi p strong,.yazi li strong,.yazi td strong,.hizmet p strong,.kart p strong{color:var(--logo)}
+.yazi-son p strong,.hm-ust p strong,.kapanis p strong{color:#fff}
