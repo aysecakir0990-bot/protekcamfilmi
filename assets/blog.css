@@ -24,3 +24,5 @@
 @media(prefers-reduced-motion:reduce){.sahne i,.cubuklar u{transition:none}.ilerle{display:none}}
 
 .yazi .tablo caption{text-align:left;padding:10px 14px;font-weight:700}
+
+@media(max-width:640px){.yazi .sozluk>div{display:block}.yazi .sozluk dt{margin:0 0 4px}.yazi .sozluk dd{margin:0}}
