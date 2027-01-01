@@ -26,3 +26,5 @@
 .yazi .tablo caption{text-align:left;padding:10px 14px;font-weight:700}
 
 @media(max-width:640px){.yazi .sozluk>div{display:block}.yazi .sozluk dt{margin:0 0 4px}.yazi .sozluk dd{margin:0}}
+
+@media(min-width:641px){.yazi .sozluk>div{grid-template-columns:150px 1fr}}
