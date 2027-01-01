@@ -12,3 +12,4 @@
 @media(max-width:480px){.yazi .pv-ust img{height:26px}.pv-ust span{font-size:14px}}
 /* kart gorselleri kirpilmadan, uzerindeki yazilarla birlikte gorunur */
 .kart-gorsel img{object-fit:contain;background:#eef3f9}
+.yazi .gorsel figcaption{text-align:center;font-size:14.5px;line-height:1.45;color:#4a5a73;margin:8px auto 0;max-width:600px}
