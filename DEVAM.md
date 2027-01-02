@@ -1,0 +1,1 @@
+- SIFIRDAN 52: istoc, ofis-aynali, yenibosna yayinda. Urun yazilari bitti. Sirada: merter, buyukcekmece, sonra diger ilce yazilari. Yenibosna'dan Atasehir/Levent proje iddiasi ve '[...] yil' cikarildi.
